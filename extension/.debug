@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lets you inspect the panel in Chrome: open http://localhost:8088 while Dreamweaver runs. -->
+<ExtensionList>
+  <Extension Id="com.claude.dwbridge.panel">
+    <HostList>
+      <Host Name="DRWV" Port="8088" />
+    </HostList>
+  </Extension>
+</ExtensionList>
