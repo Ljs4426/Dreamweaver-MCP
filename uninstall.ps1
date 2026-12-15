@@ -27,8 +27,14 @@ function Remove-Server($file) {
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if ($claude) { & $claude mcp remove dreamweaver --scope user 2>$null | Out-Null }
 Remove-Server (Join-Path $env:USERPROFILE '.claude.json')
-# Claude desktop
+# Claude desktop (use the recorded file; without a state file, look in the usual places)
 if ($state -and $state.registered.desktop_file) { Remove-Server $state.registered.desktop_file }
+elseif (-not $state) {
+    $found = @(Join-Path $env:APPDATA 'Claude\claude_desktop_config.json') +
+        @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Claude-Data') -Recurse -Depth 2 -Filter 'claude_desktop_config.json' -ErrorAction SilentlyContinue | ForEach-Object FullName) +
+        @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Recurse -Depth 5 -Filter 'claude_desktop_config.json' -ErrorAction SilentlyContinue | ForEach-Object FullName)
+    foreach ($f in $found) { if ($f -and (Test-Path $f)) { Remove-Server $f } }
+}
 
 # Extension folder (and the CEP\extensions folder too, if install created it and it is now empty)
 $extRoot = Join-Path $env:APPDATA 'Adobe\CEP\extensions'
@@ -53,10 +59,17 @@ if ($state) {
             Remove-Item $reg; Write-Host "Registry: removed empty key $reg"
         }
     }
+} else {
+    Write-Warning "Without install-state.json the old PlayerDebugMode value is unknown, so it was left alone. To clear it yourself: reg delete HKCU\Software\Adobe\CSXS.<N> /v PlayerDebugMode /f"
 }
 
-# Config, token, logs, state
-if (Test-Path $cfgDir) { Remove-Item -Recurse -Force $cfgDir; Write-Host "Removed $cfgDir" }
+# Config, token, logs, state. (A running Claude Code / Claude desktop keeps server.log open;
+# if that blocks deletion, quit them and run this script again.)
+if (Test-Path $cfgDir) {
+    Remove-Item -Recurse -Force $cfgDir -ErrorAction SilentlyContinue
+    if (Test-Path $cfgDir) { Write-Warning "Could not remove everything in $cfgDir (a file is in use). Quit Claude Code and the Claude desktop app, then run uninstall.ps1 again." }
+    else { Write-Host "Removed $cfgDir" }
+}
 
 # Backups
 $backups = @()
