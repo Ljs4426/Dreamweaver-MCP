@@ -8,6 +8,7 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
     <Extension Id="com.claude.dwbridge.panel" Version="0.1.0" />
+    <Extension Id="com.claude.dwbridge.auto" Version="0.1.0" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>
@@ -42,6 +43,28 @@
           <Geometry>
             <Size><Height>200</Height><Width>320</Width></Size>
           </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+    <!-- Invisible copy of the bridge: no window, starts by itself when Dreamweaver is activated.
+         (Experimental. The visible panel above is the fallback if this does not start.) -->
+    <Extension Id="com.claude.dwbridge.auto">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./auto.html</MainPath>
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--mixed-context</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>false</AutoVisible>
+          <StartOn>
+            <Event>com.adobe.csxs.events.ApplicationActivate</Event>
+          </StartOn>
+        </Lifecycle>
+        <UI>
+          <Type>Custom</Type>
         </UI>
       </DispatchInfo>
     </Extension>
