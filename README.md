@@ -1,5 +1,10 @@
 # Dreamweaver MCP
 
+> **Work in progress.** This project is still in development. Expect rough edges and changes.
+> It has only been tested on one Windows 11 machine with Dreamweaver 2021 (21.8.1), and a few
+> parts are not fully verified yet (see [Known limits](#known-limits)). Use it at your own risk,
+> and read what `install.ps1` changes before you run it.
+
 Lets Claude (Claude Code and the Claude desktop app) control **Adobe Dreamweaver** on Windows:
 see what is open, open / save / close pages, switch sites, refresh after files change on disk,
 update pages from a template, and upload with the site's saved server settings.
@@ -136,6 +141,8 @@ uv run python -m pytest        # tests use a fake bridge, no Dreamweaver needed
 - Dreamweaver may show a dialog for some actions; the bridge can't click it for you.
 - `dw_get_source` returns Dreamweaver's own formatting of the document, which can differ slightly from the file on disk.
 - `dw_put` has only been checked for its "no remote server" refusal, not against a real server.
+- The invisible auto-start bridge is unconfirmed, and the Claude desktop app side has not been verified end to end.
+- `uninstall.ps1` has been written but not yet run on a real install.
 
 ## License
 
