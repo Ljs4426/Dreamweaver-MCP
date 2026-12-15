@@ -6,9 +6,4 @@
       <Host Name="DRWV" Port="8088" />
     </HostList>
   </Extension>
-  <Extension Id="com.claude.dwbridge.auto">
-    <HostList>
-      <Host Name="DRWV" Port="8089" />
-    </HostList>
-  </Extension>
 </ExtensionList>

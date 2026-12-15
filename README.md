@@ -133,7 +133,7 @@ uv run python -m pytest        # tests use a fake bridge, no Dreamweaver needed
 - `server\dreamweaver_mcp\` holds the MCP server (`server.py`) and the bridge client (`bridge_client.py`). Never print to stdout there, because stdout is the MCP channel.
 - `dev\` has helper scripts: `deploy.ps1` (copy the extension into the CEP folder), `call.ps1` (send one call to the bridge by hand) and `probe.ps1`.
 - Don't reload the panel from Chrome DevTools: it leaves the old server answering with no link to Dreamweaver. Restart Dreamweaver instead.
-- `main.js` includes an experimental invisible copy of the bridge (`auto.html`, no window) meant to start with Dreamweaver. If it doesn't start on your machine, use the visible panel.
+- An invisible auto-start version of the bridge was tried and did not start on its own in Dreamweaver 2021, so it was removed. Leave the Claude Bridge panel open and Dreamweaver normally reopens it next time.
 
 ## Known limits
 
@@ -141,7 +141,7 @@ uv run python -m pytest        # tests use a fake bridge, no Dreamweaver needed
 - Dreamweaver may show a dialog for some actions; the bridge can't click it for you.
 - `dw_get_source` returns Dreamweaver's own formatting of the document, which can differ slightly from the file on disk.
 - `dw_put` has only been checked for its "no remote server" refusal, not against a real server.
-- The invisible auto-start bridge is unconfirmed, and the Claude desktop app side has not been verified end to end.
+- The bridge does not start by itself: open **Window → Extensions → Claude Bridge** once (Dreamweaver may reopen it on later starts if you leave it open).
 - `uninstall.ps1` has been written but not yet run on a real install.
 
 ## License
