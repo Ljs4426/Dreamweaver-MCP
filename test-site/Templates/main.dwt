@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>Untitled</title>
+<!-- TemplateEndEditable -->
+<link href="../styles.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <h1>Claude Test Site</h1>
+  <nav><a href="../index.html">Home</a> | <a href="../about.html">About</a> | <a href="../contact.html">Contact</a></nav>
+</header>
+<main>
+<!-- TemplateBeginEditable name="content" -->
+<p>Page content goes here.</p>
+<!-- TemplateEndEditable -->
+</main>
+<footer>Footer version 3</footer>
+</body>
+</html>
